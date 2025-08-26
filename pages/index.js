@@ -32,6 +32,8 @@ export default function Feed() {
         <Head>
           <title>Feed App</title>
           <meta name="description" content="Latest articles and updates" />
+          <meta name="theme-color" content="#00e5ff" />
+          <link rel="manifest" href="/manifest.json" />
           <style jsx global>{`
             :root {
               --bg: #0d0d0d;
@@ -74,6 +76,8 @@ export default function Feed() {
         <Head>
           <title>Feed App</title>
           <meta name="description" content="Latest articles and updates" />
+          <meta name="theme-color" content="#00e5ff" />
+          <link rel="manifest" href="/manifest.json" />
           <style jsx global>{`
             :root {
               --bg: #0d0d0d;
@@ -115,6 +119,8 @@ export default function Feed() {
       <Head>
         <title>Feed App</title>
         <meta name="description" content="Latest articles and updates" />
+        <meta name="theme-color" content="#00e5ff" />
+        <link rel="manifest" href="/manifest.json" />
         <style jsx global>{`
           :root {
             --bg: #0d0d0d;
