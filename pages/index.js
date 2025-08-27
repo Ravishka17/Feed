@@ -156,14 +156,8 @@ export default function Feed() {
   };
 
   const handleArticleClick = (article) => {
-    // Open article in new page/tab
-    if (article.url) {
-      window.open(article.url, '_blank', 'noopener,noreferrer');
-    } else {
-      // If no direct URL, you can navigate to a detail page
-      // For example: router.push(`/article/${article.id}`);
-      console.log('Opening article:', article.title);
-    }
+    // Navigate to article detail page
+    window.open(`/article/${article.id}`, '_blank');
   };
 
   const handleArticleKeyDown = (e, article) => {
