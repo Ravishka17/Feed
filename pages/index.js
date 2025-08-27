@@ -148,13 +148,19 @@ export default function Feed() {
         alignItems: 'center',
         justifyContent: 'space-between',
         padding: '1rem 1.2rem',
-        background: '#000'
+        background: 'var(--bg)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 1000,
+        boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
       }}>
-        <h1 style={{ color: '#00e5ff', fontSize: '1.5rem' }}>Feed App</h1>
-        <span style={{ color: '#888' }}>🌐 Live</span>
+        <h1 style={{ color: 'var(--accent)', fontSize: '1.5rem' }}>Feed App</h1>
+        <span style={{ color: 'var(--muted)' }}>🌐 Live</span>
       </header>
 
-      <main>
+      <main style={{
+        paddingTop: '0.5rem' // Adds space below sticky header
+      }}>
         {articles.length === 0 ? (
           <div style={{
             display: 'flex',
@@ -162,7 +168,7 @@ export default function Feed() {
             justifyContent: 'center',
             height: '50vh',
             fontSize: '1.2rem',
-            color: '#888'
+            color: 'var(--muted)'
           }}>
             No articles available yet.
           </div>
@@ -177,7 +183,7 @@ export default function Feed() {
               <article 
                 key={article.id} 
                 style={{
-                  background: '#1a1a1a',
+                  background: 'var(--card)',
                   borderRadius: '12px',
                   overflow: 'hidden',
                   transition: '0.3s transform',
@@ -210,14 +216,14 @@ export default function Feed() {
                   <h2 style={{
                     fontSize: '1.1rem',
                     marginBottom: '0.5rem',
-                    color: '#f5f5f5'
+                    color: 'var(--text)'
                   }}>
                     {article.title}
                   </h2>
                   
                   <p style={{
                     fontSize: '0.9rem',
-                    color: '#888',
+                    color: 'var(--muted)',
                     display: '-webkit-box',
                     WebkitLineClamp: 3,
                     WebkitBoxOrient: 'vertical',
@@ -238,7 +244,7 @@ export default function Feed() {
                   
                   <span style={{
                     display: 'inline-block',
-                    color: '#00e5ff',
+                    color: 'var(--accent)',
                     fontWeight: '600',
                     textDecoration: 'none',
                     fontSize: '0.9rem'
