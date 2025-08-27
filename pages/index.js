@@ -121,19 +121,14 @@ export default function Feed() {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     fetchArticles();
   }, []);
 
-  const fetchArticles = async (isRefresh = false) => {
+  const fetchArticles = async () => {
     try {
-      if (isRefresh) {
-        setRefreshing(true);
-      } else {
-        setLoading(true);
-      }
+      setLoading(true);
       setError(null);
       
       const response = await fetch('/api/articles');
@@ -147,16 +142,10 @@ export default function Feed() {
       setError(err.message);
     } finally {
       setLoading(false);
-      setRefreshing(false);
     }
   };
 
-  const handleRefresh = () => {
-    fetchArticles(true);
-  };
-
   const handleArticleClick = (article) => {
-    // Navigate to article detail page
     window.open(`/article/${article.id}`, '_blank');
   };
 
@@ -174,7 +163,7 @@ export default function Feed() {
         <header style={{
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
+          justifyContent: 'center',
           padding: '1rem 1.2rem',
           background: 'var(--bg)',
           position: 'sticky',
@@ -183,7 +172,6 @@ export default function Feed() {
           boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
         }}>
           <h1 style={{ color: 'var(--accent)', fontSize: '1.5rem' }}>Feed App</h1>
-          <span style={{ color: 'var(--muted)' }}>🌐 Loading...</span>
         </header>
         
         <main style={{ paddingTop: '0.5rem' }}>
@@ -209,7 +197,7 @@ export default function Feed() {
         <header style={{
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
+          justifyContent: 'center',
           padding: '1rem 1.2rem',
           background: 'var(--bg)',
           position: 'sticky',
@@ -218,7 +206,6 @@ export default function Feed() {
           boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
         }}>
           <h1 style={{ color: 'var(--accent)', fontSize: '1.5rem' }}>Feed App</h1>
-          <span style={{ color: 'var(--error)' }}>❌ Error</span>
         </header>
         
         <div style={{
@@ -250,7 +237,7 @@ export default function Feed() {
             {error}
           </p>
           <button
-            onClick={handleRefresh}
+            onClick={fetchArticles}
             style={{
               background: 'var(--accent)',
               color: 'var(--bg)',
@@ -279,7 +266,7 @@ export default function Feed() {
       <header style={{
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'space-between',
+        justifyContent: 'center',
         padding: '1rem 1.2rem',
         background: 'var(--bg)',
         position: 'sticky',
@@ -288,38 +275,6 @@ export default function Feed() {
         boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
       }}>
         <h1 style={{ color: 'var(--accent)', fontSize: '1.5rem' }}>Feed App</h1>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <button
-            onClick={handleRefresh}
-            disabled={refreshing}
-            style={{
-              background: 'transparent',
-              color: 'var(--accent)',
-              border: '1px solid var(--accent)',
-              padding: '8px 16px',
-              borderRadius: '6px',
-              fontSize: '0.9rem',
-              cursor: refreshing ? 'not-allowed' : 'pointer',
-              transition: '0.3s all',
-              opacity: refreshing ? 0.6 : 1
-            }}
-            onMouseEnter={(e) => {
-              if (!refreshing) {
-                e.target.style.background = 'var(--accent)';
-                e.target.style.color = 'var(--bg)';
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (!refreshing) {
-                e.target.style.background = 'transparent';
-                e.target.style.color = 'var(--accent)';
-              }
-            }}
-          >
-            {refreshing ? '↻ Refreshing...' : '↻ Refresh'}
-          </button>
-          <span style={{ color: 'var(--success)' }}>🌐 Live</span>
-        </div>
       </header>
 
       <main style={{ paddingTop: '0.5rem' }}>
@@ -428,8 +383,6 @@ export default function Feed() {
                       {article.title}
                     </h2>
                     
-
-                    
                     <div style={{ 
                       fontSize: '0.8rem', 
                       color: '#666', 
@@ -445,18 +398,6 @@ export default function Feed() {
                       {article.views && <span>👁️ {article.views}</span>}
                       {article.comments && <span>💬 {article.comments}</span>}
                     </div>
-                    
-                    <span style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      color: 'var(--accent)',
-                      fontWeight: '600',
-                      textDecoration: 'none',
-                      fontSize: '0.9rem',
-                      transition: '0.3s all'
-                    }}>
-                      Read More <span style={{ marginLeft: '0.5rem' }}>→</span>
-                    </span>
                   </div>
                 </article>
               ))}
