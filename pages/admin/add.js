@@ -66,11 +66,18 @@ export default function AddArticle() {
             padding: 0;
             box-sizing: border-box;
           }
-          body {
+          html, body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
             line-height: 1.6;
+            min-height: 100vh;
+            width: 100%;
+          }
+          #__next {
+            background: var(--bg);
+            min-height: 100vh;
+            width: 100%;
           }
         `}</style>
       </Head>
@@ -79,7 +86,8 @@ export default function AddArticle() {
 
       <main
         style={{
-          maxWidth: '800px',
+          width: '100%',
+          maxWidth: '1000px', // Increased container width
           margin: '0 auto',
           padding: '2rem 1rem',
           minHeight: '100vh',
@@ -140,6 +148,7 @@ export default function AddArticle() {
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               style={{
                 width: '100%',
+                maxWidth: '500px', // Shortened input field
                 padding: '0.75rem',
                 background: 'rgba(255, 255, 255, 0.05)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -169,6 +178,7 @@ export default function AddArticle() {
               rows="6"
               style={{
                 width: '100%',
+                maxWidth: '500px', // Shortened textarea
                 padding: '0.75rem',
                 background: 'rgba(255, 255, 255, 0.05)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -198,6 +208,7 @@ export default function AddArticle() {
               onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
               style={{
                 width: '100%',
+                maxWidth: '500px', // Shortened input field
                 padding: '0.75rem',
                 background: 'rgba(255, 255, 255, 0.05)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -226,6 +237,7 @@ export default function AddArticle() {
               onChange={(e) => setFormData({ ...formData, author: e.target.value })}
               style={{
                 width: '100%',
+                maxWidth: '500px', // Shortened input field
                 padding: '0.75rem',
                 background: 'rgba(255, 255, 255, 0.05)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -239,6 +251,8 @@ export default function AddArticle() {
           <button
             type="submit"
             style={{
+              width: '100%',
+              maxWidth: '500px', // Match input width
               padding: '0.75rem',
               background: 'linear-gradient(135deg, #00e5ff, #0099cc)',
               border: 'none',
