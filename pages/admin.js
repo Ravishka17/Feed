@@ -16,7 +16,6 @@ export default function Admin() {
     imageUrl: '',
     author: ''
   });
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -123,13 +122,13 @@ export default function Admin() {
           <title>Admin Login - CyberFeed</title>
           <style jsx global>{`
             :root {
-              --bg: #0a0a0a;
-              --card: #1c1c1e;
-              --accent: #00ffea;
-              --text: #e0e0e0;
-              --muted: #6b7280;
-              --error: #ff4d4d;
-              --success: #00cc99;
+              --bg: #0a0a1a;
+              --card: #1a1a2a;
+              --accent: #00ffcc;
+              --text: #e0e0ff;
+              --muted: #a0a0c0;
+              --error: #ff5555;
+              --success: #55ffaa;
             }
             * {
               margin: 0;
@@ -137,10 +136,10 @@ export default function Admin() {
               box-sizing: border-box;
             }
             body {
-              font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+              font-family: 'Orbitron', 'Arial', sans-serif;
               background: var(--bg);
               color: var(--text);
-              line-height: 1.6;
+              line-height: 1.5;
             }
             .particle-bg {
               position: fixed;
@@ -149,27 +148,23 @@ export default function Admin() {
               width: 100%;
               height: 100%;
               pointer-events: none;
-              background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="rgba(0, 255, 234, 0.2)"/><circle cx="50" cy="50" r="1.5" fill="rgba(0, 255, 234, 0.3)"/><circle cx="90" cy="90" r="1" fill="rgba(0, 255, 234, 0.2)"/></svg>') repeat;
-              animation: particleMove 20s linear infinite;
+              background: radial-gradient(circle at 20% 20%, rgba(0, 255, 204, 0.1) 0%, transparent 70%), radial-gradient(circle at 80% 80%, rgba(0, 255, 204, 0.1) 0%, transparent 70%);
+              animation: particleFlow 15s linear infinite;
             }
-            @keyframes particleMove {
-              0% { background-position: 0 0; }
-              100% { background-position: 100px 100px; }
+            @keyframes particleFlow {
+              0% { background-position: 0 0, 0 0; }
+              100% { background-position: 100px 100px, -100px -100px; }
             }
             input, textarea {
               transition: all 0.3s ease;
             }
             input:focus, textarea:focus {
-              box-shadow: 0 0 10px rgba(0, 255, 234, 0.5);
+              box-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
               border-color: var(--accent);
             }
-            @keyframes glow {
-              0%, 100% { box-shadow: 0 0 5px rgba(0, 255, 234, 0.5); }
-              50% { box-shadow: 0 0 20px rgba(0, 255, 234, 0.8); }
-            }
-            @keyframes pulse {
-              0%, 100% { transform: scale(1); opacity: 0.4; }
-              50% { transform: scale(1.2); opacity: 0.7; }
+            @keyframes neonPulse {
+              0%, 100% { box-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent); }
+              50% { box-shadow: 0 0 15px var(--accent), 0 0 20px var(--accent); }
             }
           `}</style>
         </Head>
@@ -180,69 +175,43 @@ export default function Admin() {
             alignItems: 'center',
             justifyContent: 'center',
             minHeight: '100vh',
-            background: 'linear-gradient(135deg, #0a0a0a 0%, #1c2526 100%)',
             padding: '1rem'
           }}>
             <div style={{
-              background: 'rgba(28, 28, 30, 0.95)',
-              backdropFilter: 'blur(12px)',
-              border: '1px solid rgba(0, 255, 234, 0.2)',
-              padding: '3rem',
-              borderRadius: '16px',
-              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4)',
+              background: 'rgba(26, 26, 42, 0.9)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(0, 255, 204, 0.3)',
+              padding: '2.5rem',
+              borderRadius: '12px',
+              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)',
               width: '100%',
-              maxWidth: '420px',
-              position: 'relative',
-              overflow: 'hidden'
+              maxWidth: '400px',
+              position: 'relative'
             }}>
               <div style={{
                 position: 'absolute',
-                top: '-50%',
-                left: '-50%',
-                width: '200%',
-                height: '200%',
-                background: 'radial-gradient(circle, rgba(0, 255, 234, 0.1) 0%, transparent 70%)',
-                animation: 'pulse 5s ease-in-out infinite'
+                top: '-30%',
+                left: '-30%',
+                width: '160%',
+                height: '160%',
+                background: 'radial-gradient(circle, rgba(0, 255, 204, 0.2) 0%, transparent 70%)',
+                animation: 'neonPulse 3s ease-in-out infinite'
               }}></div>
-              <div style={{ position: 'relative', zIndex: 1 }}>
-                <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-                  <div style={{
-                    width: '70px',
-                    height: '70px',
-                    background: 'linear-gradient(135deg, #00ffea, #00a3cc)',
-                    borderRadius: '50%',
-                    margin: '0 auto 1rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '28px',
-                    boxShadow: '0 0 15px rgba(0, 255, 234, 0.5)'
-                  }}>
-                    🔐
-                  </div>
-                  <h1 style={{
-                    fontSize: '2.2rem',
-                    fontWeight: '800',
-                    color: '#00ffea',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px'
-                  }}>
-                    CyberFeed Admin
-                  </h1>
-                  <p style={{ color: '#6b7280', fontSize: '0.9rem' }}>
-                    Secure access to manage content
-                  </p>
-                </div>
-                <form onSubmit={handleLogin}>
-                  <div style={{ marginBottom: '1.5rem' }}>
-                    <label style={{
-                      display: 'block',
-                      fontSize: '0.9rem',
-                      fontWeight: '500',
-                      color: '#e0e0e0',
-                      marginBottom: '0.5rem'
-                    }}>
-                      Admin Password
+              <div style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
+                <h1 style={{
+                  fontSize: '2.5rem',
+                  fontWeight: '900',
+                  color: '#00ffcc',
+                  textTransform: 'uppercase',
+                  letterSpacing: '2px',
+                  marginBottom: '1rem'
+                }}>
+                  Cyber Login
+                </h1>
+                <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.9rem', color: '#a0a0c0', marginBottom: '0.5rem' }}>
+                      Access Code
                     </label>
                     <input
                       type="password"
@@ -250,15 +219,15 @@ export default function Admin() {
                       onChange={(e) => setPassword(e.target.value)}
                       style={{
                         width: '100%',
-                        padding: '1rem',
+                        padding: '0.75rem',
                         background: 'rgba(255, 255, 255, 0.05)',
-                        border: '1px solid rgba(255, 255, 255, 0.15)',
-                        borderRadius: '10px',
-                        color: '#e0e0e0',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        borderRadius: '8px',
+                        color: '#e0e0ff',
                         fontSize: '1rem',
                         outline: 'none'
                       }}
-                      placeholder="Enter secure password"
+                      placeholder="Enter secure code"
                       required
                     />
                   </div>
@@ -266,27 +235,20 @@ export default function Admin() {
                     type="submit"
                     style={{
                       width: '100%',
-                      padding: '1rem',
-                      background: 'linear-gradient(135deg, #00ffea, #00a3cc)',
+                      padding: '0.9rem',
+                      background: 'linear-gradient(135deg, #00ffcc, #00aaff)',
                       border: 'none',
-                      borderRadius: '10px',
+                      borderRadius: '8px',
                       color: '#000',
-                      fontSize: '1rem',
+                      fontSize: '1.1rem',
                       fontWeight: '700',
                       cursor: 'pointer',
-                      transition: 'all 0.4s ease',
-                      animation: 'glow 2s ease-in-out infinite'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.target.style.transform = 'translateY(-3px)';
-                      e.target.style.boxShadow = '0 10px 20px rgba(0, 255, 234, 0.5)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.target.style.transform = 'translateY(0)';
-                      e.target.style.boxShadow = '0 5px 15px rgba(0, 255, 234, 0.3)';
+                      textTransform: 'uppercase',
+                      letterSpacing: '1px',
+                      animation: 'neonPulse 2s ease-in-out infinite'
                     }}
                   >
-                    Enter Control Hub
+                    Enter Hub
                   </button>
                 </form>
               </div>
@@ -300,13 +262,13 @@ export default function Admin() {
   return (
     <>
       <Head>
-        <title>Admin Control Hub - CyberFeed</title>
+        <title>CyberFeed Control Hub</title>
         <style jsx global>{`
           .admin-panel {
-            background: linear-gradient(135deg, #0a0a0a 0%, #1c2526 100%);
+            background: var(--bg);
             min-height: 100vh;
             position: relative;
-            overflow-x: hidden;
+            font-family: 'Orbitron', sans-serif;
           }
           .particle-bg {
             position: fixed;
@@ -315,290 +277,199 @@ export default function Admin() {
             width: 100%;
             height: 100%;
             pointer-events: none;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="rgba(0, 255, 234, 0.2)"/><circle cx="50" cy="50" r="1.5" fill="rgba(0, 255, 234, 0.3)"/><circle cx="90" cy="90" r="1" fill="rgba(0, 255, 234, 0.2)"/></svg>') repeat;
-            animation: particleMove 20s linear infinite;
+            background: radial-gradient(circle at 20% 20%, rgba(0, 255, 204, 0.1) 0%, transparent 70%), radial-gradient(circle at 80% 80%, rgba(0, 255, 204, 0.1) 0%, transparent 70%);
+            animation: particleFlow 15s linear infinite;
           }
-          .header {
-            background: rgba(28, 28, 30, 0.95);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(0, 255, 234, 0.2);
+          .section-title {
+            color: #00ffcc;
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            position: relative;
           }
-          .sidebar {
-            background: rgba(28, 28, 30, 0.95);
-            backdrop-filter: blur(12px);
-            border-right: 1px solid rgba(0, 255, 234, 0.2);
-            transition: transform 0.3s ease;
+          .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #00ffcc;
+            animation: pulseLine 2s ease-in-out infinite;
           }
-          .card {
-            background: rgba(28, 28, 30, 0.95);
-            border: 1px solid rgba(0, 255, 234, 0.15);
-            border-radius: 16px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(8px);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+          @keyframes pulseLine {
+            0%, 100% { width: 50px; }
+            50% { width: 70px; }
           }
-          .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 40px rgba(0, 255, 234, 0.2);
+          .form-group {
+            margin-bottom: 1.5rem;
           }
           .input, .textarea {
             width: 100%;
-            padding: 1rem;
+            padding: 0.75rem;
             background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
             color: var(--text);
             font-size: 1rem;
             outline: none;
             resize: none;
+            transition: all 0.3s ease;
           }
           .textarea {
-            min-height: 150px;
+            min-height: 120px;
+            line-height: 1.5;
+          }
+          .input:focus, .textarea:focus {
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
+            border-color: var(--accent);
           }
           .button {
             padding: 0.75rem 1.5rem;
-            border-radius: 10px;
-            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
             transition: all 0.3s ease;
           }
           .button-primary {
-            background: linear-gradient(135deg, #00ffea, #00a3cc);
+            background: linear-gradient(135deg, #00ffcc, #00aaff);
             color: #000;
-            animation: glow 2s ease-in-out infinite;
+            animation: neonPulse 2s ease-in-out infinite;
           }
           .button-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 255, 234, 0.5);
+            box-shadow: 0 5px 15px rgba(0, 255, 204, 0.5);
           }
           .button-secondary {
             background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
             color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.1);
           }
           .button-secondary:hover {
             background: rgba(255, 255, 255, 0.1);
             transform: translateY(-3px);
           }
           .button-danger {
-            background: #ff4d4d;
+            background: #ff5555;
             color: #fff;
           }
           .button-danger:hover {
-            background: #e60000;
+            background: #cc0000;
             transform: translateY(-3px);
           }
-          .button-warning {
-            background: #ffa500;
-            color: #000;
+          .article-card {
+            background: rgba(26, 26, 42, 0.9);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
           }
-          .button-warning:hover {
-            background: #e69500;
-            transform: translateY(-3px);
+          .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 204, 0.3);
           }
-          .spinner {
-            border: 4px solid rgba(0, 255, 234, 0.2);
-            border-top: 4px solid #00ffea;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto;
+          .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
           }
-          @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-          }
-          @keyframes slideIn {
-            from { transform: translateX(-100%); }
-            to { transform: translateX(0); }
+          .error { background: rgba(255, 85, 85, 0.2); color: #ff5555; border: 1px solid rgba(255, 85, 85, 0.5); }
+          .success { background: rgba(85, 255, 170, 0.2); color: #55ffaa; border: 1px solid rgba(85, 255, 170, 0.5); }
+          @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
           }
         `}</style>
       </Head>
       <div className="admin-panel">
         <div className="particle-bg"></div>
-        {/* Sidebar */}
-        <div
-          className="sidebar"
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '250px',
-            height: '100%',
-            transform: isSidebarOpen ? 'translateX(0)' : 'translateX(-100%)',
-            zIndex: 1000,
-            padding: '2rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1rem'
-          }}
-        >
-          <h2 style={{ color: '#00ffea', fontSize: '1.5rem', fontWeight: '700' }}>
-            CyberFeed
-          </h2>
-          <a href="/" className="text-cyan-400 hover:text-cyan-300 transition-colors">
-            View Feed
-          </a>
-          <button
-            onClick={() => setIsAuthenticated(false)}
-            className="text-red-400 hover:text-red-300 transition-colors text-left"
-          >
-            Logout
-          </button>
-        </div>
-        <button
-          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          style={{
-            position: 'fixed',
-            top: '1rem',
-            left: '1rem',
-            zIndex: 1001,
-            background: 'rgba(0, 255, 234, 0.2)',
-            border: 'none',
-            borderRadius: '8px',
-            padding: '0.5rem',
-            cursor: 'pointer'
-          }}
-        >
-          {isSidebarOpen ? '✖' : '☰'}
-        </button>
-        <header className="header">
-          <div className="max-w-7xl mx-auto px-4 py-6">
-            <h1 className="text-3xl font-bold" style={{ color: '#00ffea', textTransform: 'uppercase' }}>
-              CyberFeed Control Hub
-            </h1>
-          </div>
+        <header style={{ padding: '1rem', textAlign: 'center', background: 'rgba(10, 10, 26, 0.9)', backdropFilter: 'blur(5px)' }}>
+          <h1 style={{ fontSize: '2.5rem', color: '#00ffcc', textTransform: 'uppercase', letterSpacing: '2px' }}>
+            CyberFeed Control Hub
+          </h1>
         </header>
-        <main className="max-w-7xl mx-auto px-4 py-8">
-          {error && (
-            <div className="bg-red-900/30 border border-red-500/50 text-red-300 px-4 py-3 rounded-lg mb-6">
-              {error}
-            </div>
-          )}
-          {success && (
-            <div className="bg-green-900/30 border border-green-500/50 text-green-300 px-4 py-3 rounded-lg mb-6">
-              {success}
-            </div>
-          )}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Article Form */}
-            <div className="card p-6">
-              <h2 className="text-xl font-bold mb-4" style={{ color: '#00ffea' }}>
-                {isEditing ? 'Edit Article' : 'Add New Article'}
-              </h2>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
-                    Title *
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.title}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    className="input"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
-                    Content *
-                  </label>
-                  <textarea
-                    value={formData.content}
-                    onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                    rows="6"
-                    className="textarea"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
-                    Image URL
-                  </label>
-                  <input
-                    type="url"
-                    value={formData.imageUrl}
-                    onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                    className="input"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
-                    Author
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.author}
-                    onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-                    className="input"
-                  />
-                </div>
-                <div className="flex space-x-3">
-                  <button type="submit" className="flex-1 button button-primary">
-                    {isEditing ? 'Update Article' : 'Add Article'}
-                  </button>
-                  {isEditing && (
-                    <button
-                      type="button"
-                      onClick={cancelEdit}
-                      className="button button-secondary"
-                    >
-                      Cancel
-                    </button>
-                  )}
-                </div>
-              </form>
-            </div>
-            {/* Articles List */}
-            <div className="card p-6">
-              <h2 className="text-xl font-bold mb-4" style={{ color: '#00ffea' }}>
-                Manage Articles
-              </h2>
-              {loading ? (
-                <div className="spinner"></div>
-              ) : articles.length === 0 ? (
-                <p className="text-gray-400">No articles found.</p>
-              ) : (
-                <div className="space-y-4 max-h-96 overflow-y-auto">
-                  {articles.map((article) => (
-                    <div
-                      key={article.id}
-                      className="card p-4"
-                      style={{ border: '1px solid rgba(0, 255, 234, 0.15)' }}
-                    >
-                      <h3 className="font-semibold text-lg text-gray-200 mb-2">
-                        {article.title}
-                      </h3>
-                      <p className="text-gray-400 text-sm mb-2">
-                        {article.content.length > 100
-                          ? `${article.content.substring(0, 100)}...`
-                          : article.content
-                        }
-                      </p>
-                      <div className="text-xs text-gray-500 mb-3">
-                        {article.date} at {article.time}
-                        {article.author && ` by ${article.author}`}
-                      </div>
-                      <div className="flex space-x-2">
-                        <button
-                          onClick={() => handleEdit(article)}
-                          className="button button-warning"
-                        >
-                          Edit
-                        </button>
-                        <button
-                          onClick={() => handleDelete(article.id)}
-                          className="button button-danger"
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+        <main style={{ maxWidth: '800px', margin: '2rem auto', padding: '0 1rem' }}>
+          {error && <div className="message error" style={{ animation: 'fadeIn 0.5s ease' }}>{error}</div>}
+          {success && <div className="message success" style={{ animation: 'fadeIn 0.5s ease' }}>{success}</div>}
+          <section>
+            <h2 className="section-title">Add New Article</h2>
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+              <div className="form-group">
+                <label style={{ display: 'block', fontSize: '0.9rem', color: '#a0a0c0', marginBottom: '0.5rem' }}>Title *</label>
+                <input
+                  type="text"
+                  value={formData.title}
+                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  className="input"
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label style={{ display: 'block', fontSize: '0.9rem', color: '#a0a0c0', marginBottom: '0.5rem' }}>Content *</label>
+                <textarea
+                  value={formData.content}
+                  onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                  className="textarea"
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label style={{ display: 'block', fontSize: '0.9rem', color: '#a0a0c0', marginBottom: '0.5rem' }}>Image URL</label>
+                <input
+                  type="url"
+                  value={formData.imageUrl}
+                  onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
+                  className="input"
+                />
+              </div>
+              <div className="form-group">
+                <label style={{ display: 'block', fontSize: '0.9rem', color: '#a0a0c0', marginBottom: '0.5rem' }}>Author</label>
+                <input
+                  type="text"
+                  value={formData.author}
+                  onChange={(e) => setFormData({ ...formData, author: e.target.value })}
+                  className="input"
+                />
+              </div>
+              <button type="submit" className="button button-primary">Add Article</button>
+              {isEditing && (
+                <button type="button" onClick={cancelEdit} className="button button-secondary" style={{ marginTop: '0.5rem' }}>
+                  Cancel
+                </button>
               )}
-            </div>
-          </div>
+            </form>
+          </section>
+          <section style={{ marginTop: '2rem' }}>
+            <h2 className="section-title">Manage Articles</h2>
+            {loading ? (
+              <div style={{ textAlign: 'center', padding: '1rem' }}>Loading...</div>
+            ) : articles.length === 0 ? (
+              <div style={{ textAlign: 'center', color: '#a0a0c0', padding: '1rem' }}>No articles found.</div>
+            ) : (
+              articles.map((article) => (
+                <div key={article.id} className="article-card">
+                  <h3 style={{ fontSize: '1.2rem', color: '#e0e0ff', marginBottom: '0.5rem' }}>{article.title}</h3>
+                  <p style={{ color: '#a0a0c0', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+                    {article.content.length > 50 ? `${article.content.substring(0, 50)}...` : article.content}
+                  </p>
+                  <div style={{ color: '#a0a0c0', fontSize: '0.8rem', marginBottom: '0.5rem' }}>
+                    {article.date} at {article.time} by {article.author || 'Unknown'}
+                  </div>
+                  <div>
+                    <button onClick={() => handleEdit(article)} className="button button-secondary" style={{ marginRight: '0.5rem' }}>Edit</button>
+                    <button onClick={() => handleDelete(article.id)} className="button button-danger">Delete</button>
+                  </div>
+                </div>
+              ))
+            )}
+          </section>
         </main>
       </div>
     </>
