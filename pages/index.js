@@ -49,13 +49,12 @@ export default function Feed() {
             }
             body {
               font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-              background: var(--bg);
+              background: #0d0d0d !important;
               color: var(--text);
               line-height: 1.6;
             }
           `}</style>
         </Head>
-        
         <div style={{
           display: 'flex',
           alignItems: 'center',
@@ -93,13 +92,12 @@ export default function Feed() {
             }
             body {
               font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-              background: var(--bg);
+              background: #0d0d0d !important;
               color: var(--text);
               line-height: 1.6;
             }
           `}</style>
         </Head>
-        
         <div style={{
           display: 'flex',
           alignItems: 'center',
@@ -136,7 +134,7 @@ export default function Feed() {
           }
           body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
+            background: #0d0d0d !important;
             color: var(--text);
             line-height: 1.6;
           }
@@ -158,9 +156,7 @@ export default function Feed() {
         <span style={{ color: 'var(--muted)' }}>🌐 Live</span>
       </header>
 
-      <main style={{
-        paddingTop: '0.5rem' // Adds space below sticky header
-      }}>
+      <main style={{ paddingTop: '0.5rem' }}>
         {articles.length === 0 ? (
           <div style={{
             display: 'flex',
@@ -189,12 +185,8 @@ export default function Feed() {
                   transition: '0.3s transform',
                   cursor: 'pointer'
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-4px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
+                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
               >
                 {article.imageUrl && (
                   <img 
@@ -206,21 +198,13 @@ export default function Feed() {
                       objectFit: 'cover'
                     }}
                     loading="lazy"
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                    }}
+                    onError={(e) => { e.target.style.display = 'none'; }}
                   />
                 )}
-                
                 <div style={{ padding: '1rem' }}>
-                  <h2 style={{
-                    fontSize: '1.1rem',
-                    marginBottom: '0.5rem',
-                    color: 'var(--text)'
-                  }}>
+                  <h2 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: 'var(--text)' }}>
                     {article.title}
                   </h2>
-                  
                   <p style={{
                     fontSize: '0.9rem',
                     color: 'var(--muted)',
@@ -232,16 +216,10 @@ export default function Feed() {
                   }}>
                     {article.content}
                   </p>
-                  
-                  <div style={{
-                    fontSize: '0.8rem',
-                    color: '#666',
-                    marginBottom: '0.7rem'
-                  }}>
+                  <div style={{ fontSize: '0.8rem', color: '#666', marginBottom: '0.7rem' }}>
                     {article.date} • {article.time}
                     {article.author && ` • By ${article.author}`}
                   </div>
-                  
                   <span style={{
                     display: 'inline-block',
                     color: 'var(--accent)',
