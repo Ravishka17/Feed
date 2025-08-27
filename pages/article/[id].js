@@ -32,14 +32,6 @@ export default function ArticleDetail() {
     }
   };
 
-  const handleBack = () => {
-    if (window.history.length > 1) {
-      router.back();
-    } else {
-      router.push('/');
-    }
-  };
-
   if (loading) {
     return (
       <>
@@ -59,6 +51,7 @@ export default function ArticleDetail() {
             `
           }} />
         </Head>
+        <Toolbar />
         <div style={{
           display: 'flex',
           alignItems: 'center',
@@ -92,7 +85,7 @@ export default function ArticleDetail() {
             `
           }} />
         </Head>
-        <Toolbar onBack={handleBack} />
+        <Toolbar />
         <div style={{
           display: 'flex',
           flexDirection: 'column',
@@ -109,22 +102,6 @@ export default function ArticleDetail() {
           <p style={{ fontSize: '1.1rem', color: '#888', marginBottom: '2rem' }}>
             The article you're looking for doesn't exist or has been removed.
           </p>
-          <button
-            onClick={handleBack}
-            style={{
-              background: '#00e5ff',
-              color: '#0d0d0d',
-              border: 'none',
-              padding: '12px 24px',
-              borderRadius: '8px',
-              fontSize: '1rem',
-              fontWeight: '600',
-              cursor: 'pointer',
-              transition: '0.3s all'
-            }}
-          >
-            ← Go Back
-          </button>
         </div>
       </>
     );
@@ -162,17 +139,12 @@ export default function ArticleDetail() {
               margin-bottom: 1rem;
               color: #00e5ff;
             }
-            
-            .back-button:hover {
-              transform: scale(1.05);
-            }
           `
         }} />
       </Head>
 
-      <Toolbar onBack={handleBack} />
+      <Toolbar />
 
-      {/* Article Content */}
       <main style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem 1rem' }}>
         {article.imageUrl && (
           <div style={{ marginBottom: '2rem', borderRadius: '12px', overflow: 'hidden' }}>
