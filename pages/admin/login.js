@@ -191,7 +191,9 @@ export default function AdminLogin() {
                     padding: '1rem',
                     borderRadius: '8px',
                     marginBottom: '1rem',
-                    maxWidth: '450px', // Match message container
+                    maxWidth: '450px',
+                    marginLeft: 'auto',
+                    marginRight: 'auto',
                   }}
                 >
                   {error}
@@ -207,6 +209,7 @@ export default function AdminLogin() {
                       fontWeight: '500',
                       color: '#f5f5f5',
                       marginBottom: '0.5rem',
+                      textAlign: 'center', // Center label to align with input
                     }}
                   >
                     Password
@@ -217,8 +220,9 @@ export default function AdminLogin() {
                     onChange={(e) => setPassword(e.target.value)}
                     className="login-input"
                     style={{
-                      width: '100%',
-                      maxWidth: '350px', // Reduced to make narrower
+                      width: '300px', // Fixed width to ensure reduction
+                      margin: '0 auto', // Center the input
+                      display: 'block', // Ensure block-level for centering
                       padding: '0.75rem',
                       background: 'rgba(255, 255, 255, 0.05)',
                       border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -271,7 +275,9 @@ export default function AdminLogin() {
                   background: 'rgba(255, 193, 7, 0.1)',
                   border: '1px solid rgba(255, 193, 7, 0.3)',
                   borderRadius: '8px',
-                  maxWidth: '450px', // Matches button
+                  maxWidth: '450px',
+                  marginLeft: 'auto',
+                  marginRight: 'auto',
                 }}
               >
                 <p style={{ color: '#ffc107', fontSize: '0.8rem', margin: 0 }}>
