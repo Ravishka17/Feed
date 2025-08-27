@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import Head from 'next.js';
+import Head from 'next/head';
 
 // Skeleton loading component
 const SkeletonCard = () => (
