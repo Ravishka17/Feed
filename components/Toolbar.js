@@ -1,11 +1,9 @@
 // components/Toolbar.js
 import { useState } from 'react';
-import { useRouter } from 'next/router';
 import Link from 'next/link';
 
-export default function Toolbar({ onBack }) {
+export default function Toolbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const router = useRouter();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -52,33 +50,6 @@ export default function Toolbar({ onBack }) {
             }}
           >
             ☰ Menu
-          </button>
-          <button
-            onClick={onBack}
-            style={{
-              background: 'transparent',
-              color: '#00e5ff',
-              border: '1px solid #00e5ff',
-              padding: '8px 16px',
-              borderRadius: '6px',
-              fontSize: '0.9rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              transition: '0.3s all',
-            }}
-            className="back-button"
-            onMouseEnter={(e) => {
-              e.target.style.background = '#00e5ff';
-              e.target.style.color = '#0d0d0d';
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.background = 'transparent';
-              e.target.style.color = '#00e5ff';
-            }}
-          >
-            ← Back
           </button>
         </div>
         <h1 style={{ color: '#00e5ff', fontSize: '1.5rem' }}>Feed App</h1>
@@ -134,7 +105,10 @@ export default function Toolbar({ onBack }) {
                   e.target.style.background = '#00e5ff';
                   e.target.style.color = '#0d0d0d';
                 }}
-                onMouse配件
+                onMouseLeave={(e) => {
+                  e.target.style.background = 'transparent';
+                  e.target.style.color = '#f5f5f5';
+                }}
               >
                 Add Article
               </a>
