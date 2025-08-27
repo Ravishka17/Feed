@@ -109,7 +109,7 @@ export default function AdminLogin() {
               borderRadius: '20px',
               boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
               width: '100%',
-              maxWidth: '350px', // Reduced for better balance with narrower input
+              maxWidth: '300px', // Reduced further for mobile visibility
               position: 'relative',
               overflow: 'hidden',
             }}
@@ -191,7 +191,7 @@ export default function AdminLogin() {
                     padding: '1rem',
                     borderRadius: '8px',
                     marginBottom: '1rem',
-                    maxWidth: '350px', // Reduced to match container
+                    maxWidth: '300px', // Reduced to match container
                     marginLeft: 'auto',
                     marginRight: 'auto',
                   }}
@@ -201,7 +201,7 @@ export default function AdminLogin() {
               )}
 
               <form onSubmit={handleLogin}>
-                <div style={{ marginBottom: '1.5rem' }}>
+                <div style={{ marginBottom: '1.5rem', textAlign: 'center' }}> {/* Added textAlign for extra centering assurance */}
                   <label
                     style={{
                       display: 'block',
@@ -209,7 +209,6 @@ export default function AdminLogin() {
                       fontWeight: '500',
                       color: '#f5f5f5',
                       marginBottom: '0.5rem',
-                      textAlign: 'center', // Center label to align with input
                     }}
                   >
                     Password
@@ -220,9 +219,9 @@ export default function AdminLogin() {
                     onChange={(e) => setPassword(e.target.value)}
                     className="login-input"
                     style={{
-                      width: '250px', // Further reduced width
-                      margin: '0 auto', // Center the input
-                      display: 'block', // Ensure block-level for centering
+                      width: '200px', // Noticeably reduced width, centered
+                      margin: '0 auto',
+                      display: 'block',
                       padding: '0.75rem',
                       background: 'rgba(255, 255, 255, 0.05)',
                       border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -241,7 +240,7 @@ export default function AdminLogin() {
                   type="submit"
                   style={{
                     width: '100%',
-                    maxWidth: '350px', // Reduced to match container
+                    maxWidth: '300px', // Reduced to match container
                     padding: '0.75rem',
                     background: 'linear-gradient(135deg, #00e5ff, #0099cc)',
                     border: 'none',
@@ -275,7 +274,7 @@ export default function AdminLogin() {
                   background: 'rgba(255, 193, 7, 0.1)',
                   border: '1px solid rgba(255, 193, 7, 0.3)',
                   borderRadius: '8px',
-                  maxWidth: '350px', // Reduced to match container
+                  maxWidth: '300px', // Reduced to match container
                   marginLeft: 'auto',
                   marginRight: 'auto',
                 }}
