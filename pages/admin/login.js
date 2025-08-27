@@ -109,7 +109,7 @@ export default function AdminLogin() {
               borderRadius: '20px',
               boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
               width: '100%',
-              maxWidth: '450px', // Kept container size from your code
+              maxWidth: '450px',
               position: 'relative',
               overflow: 'hidden',
             }}
@@ -191,6 +191,7 @@ export default function AdminLogin() {
                     padding: '1rem',
                     borderRadius: '8px',
                     marginBottom: '1rem',
+                    maxWidth: '450px', // Match container width
                   }}
                 >
                   {error}
@@ -217,7 +218,7 @@ export default function AdminLogin() {
                     className="login-input"
                     style={{
                       width: '100%',
-                      maxWidth: '250px', // Reduced width
+                      maxWidth: '450px', // Match message container width
                       padding: '0.75rem',
                       background: 'rgba(255, 255, 255, 0.05)',
                       border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -236,7 +237,7 @@ export default function AdminLogin() {
                   type="submit"
                   style={{
                     width: '100%',
-                    maxWidth: '250px', // Match input width
+                    maxWidth: '450px', // Match message container width
                     padding: '0.75rem',
                     background: 'linear-gradient(135deg, #00e5ff, #0099cc)',
                     border: 'none',
@@ -270,6 +271,7 @@ export default function AdminLogin() {
                   background: 'rgba(255, 193, 7, 0.1)',
                   border: '1px solid rgba(255, 193, 7, 0.3)',
                   borderRadius: '8px',
+                  maxWidth: '450px', // Explicitly set to match container
                 }}
               >
                 <p style={{ color: '#ffc107', fontSize: '0.8rem', margin: 0 }}>
