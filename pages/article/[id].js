@@ -18,7 +18,6 @@ export default function ArticleDetail() {
   const fetchArticle = async () => {
     try {
       setLoading(true);
-      // Fetch single article by ID
       const response = await fetch(`/api/articles/${id}`);
       if (!response.ok) {
         throw new Error('Article not found');
@@ -201,7 +200,7 @@ export default function ArticleDetail() {
           ← Back
         </button>
         <h1 style={{ color: '#00e5ff', fontSize: '1.5rem' }}>Feed App</h1>
-        <div style={{ width: '70px' }}></div> {/* Spacer for centering */}
+        <div style={{ width: '70px' }}></div>
       </header>
 
       {/* Article Content */}
@@ -224,7 +223,7 @@ export default function ArticleDetail() {
 
         {/* Article Title */}
         <h1 style={{
-          fontSize: '2.5rem',
+          fontSize: '1.8rem', // Reduced from 2.5rem
           fontWeight: '700',
           marginBottom: '1rem',
           color: '#f5f5f5',
@@ -259,33 +258,6 @@ export default function ArticleDetail() {
           }}
         >
           {article.content}
-        </div>
-
-        {/* Footer */}
-        <div style={{
-          marginTop: '3rem',
-          paddingTop: '2rem',
-          borderTop: '1px solid #333',
-          textAlign: 'center'
-        }}>
-          <button
-            onClick={() => router.push('/')}
-            style={{
-              background: '#00e5ff',
-              color: '#0d0d0d',
-              border: 'none',
-              padding: '12px 24px',
-              borderRadius: '8px',
-              fontSize: '1rem',
-              fontWeight: '600',
-              cursor: 'pointer',
-              transition: '0.3s all'
-            }}
-            onMouseEnter={(e) => { e.target.style.transform = 'scale(1.05)'; }}
-            onMouseLeave={(e) => { e.target.style.transform = 'scale(1)'; }}
-          >
-            ← Back to Feed
-          </button>
         </div>
       </main>
     </>
