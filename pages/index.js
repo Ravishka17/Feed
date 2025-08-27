@@ -62,11 +62,18 @@ const AppHead = () => (
         box-sizing: border-box;
       }
       
-      body {
+      html, body {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: var(--bg) !important;
-        color: var(--text);
+        background: #0d0d0d !important;
+        background-color: #0d0d0d !important;
+        color: #f5f5f5 !important;
         line-height: 1.6;
+        min-height: 100vh;
+      }
+      
+      #__next {
+        background: #0d0d0d !important;
+        min-height: 100vh;
       }
       
       @keyframes pulse {
