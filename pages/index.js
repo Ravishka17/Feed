@@ -156,8 +156,13 @@ export default function Feed() {
   };
 
   const handleArticleClick = (article) => {
+    // Open article in new page/tab
     if (article.url) {
       window.open(article.url, '_blank', 'noopener,noreferrer');
+    } else {
+      // If no direct URL, you can navigate to a detail page
+      // For example: router.push(`/article/${article.id}`);
+      console.log('Opening article:', article.title);
     }
   };
 
@@ -429,20 +434,7 @@ export default function Feed() {
                       {article.title}
                     </h2>
                     
-                    {article.content && (
-                      <p style={{
-                        fontSize: '0.9rem',
-                        color: 'var(--muted)',
-                        display: '-webkit-box',
-                        WebkitLineClamp: 3,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                        marginBottom: '0.75rem',
-                        lineHeight: '1.5'
-                      }}>
-                        {article.content}
-                      </p>
-                    )}
+
                     
                     <div style={{ 
                       fontSize: '0.8rem', 
@@ -450,11 +442,14 @@ export default function Feed() {
                       marginBottom: '0.7rem',
                       display: 'flex',
                       flexWrap: 'wrap',
-                      gap: '0.5rem'
+                      gap: '0.5rem',
+                      alignItems: 'center'
                     }}>
                       {article.date && <span>📅 {article.date}</span>}
                       {article.time && <span>🕐 {article.time}</span>}
                       {article.author && <span>👤 {article.author}</span>}
+                      {article.views && <span>👁️ {article.views}</span>}
+                      {article.comments && <span>💬 {article.comments}</span>}
                     </div>
                     
                     <span style={{
