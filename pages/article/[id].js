@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
+import Toolbar from '../../components/Toolbar';
 
 export default function ArticleDetail() {
   const router = useRouter();
@@ -31,13 +32,10 @@ export default function ArticleDetail() {
     }
   };
 
-  // Handle back navigation
   const handleBack = () => {
-    // Check if there's a previous page in history
     if (window.history.length > 1) {
       router.back();
     } else {
-      // Fallback to home page if no history
       router.push('/');
     }
   };
@@ -94,6 +92,7 @@ export default function ArticleDetail() {
             `
           }} />
         </Head>
+        <Toolbar onBack={handleBack} />
         <div style={{
           display: 'flex',
           flexDirection: 'column',
@@ -171,101 +170,60 @@ export default function ArticleDetail() {
         }} />
       </Head>
 
-      {/* Header */}
-      <header style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '1rem 1.2rem',
-        background: '#0d0d0d',
-        position: 'sticky',
-        top: 0,
-        zIndex: 1000,
-        boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
-      }}>
-        <button
-          onClick={handleBack}
-          style={{
-            background: 'transparent',
-            color: '#00e5ff',
-            border: '1px solid #00e5ff',
-            padding: '8px 16px',
-            borderRadius: '6px',
-            fontSize: '0.9rem',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            transition: '0.3s all'
-          }}
-          className="back-button"
-          onMouseEnter={(e) => {
-            e.target.style.background = '#00e5ff';
-            e.target.style.color = '#0d0d0d';
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.background = 'transparent';
-            e.target.style.color = '#00e5ff';
-          }}
-        >
-          ← Back
-        </button>
-        <h1 style={{ color: '#00e5ff', fontSize: '1.5rem' }}>Feed App</h1>
-        <div style={{ width: '70px' }}></div>
-      </header>
+      <Toolbar onBack={handleBack} />
 
       {/* Article Content */}
       <main style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem 1rem' }}>
-        {/* Article Image */}
         {article.imageUrl && (
           <div style={{ marginBottom: '2rem', borderRadius: '12px', overflow: 'hidden' }}>
-            <img 
-              src={article.imageUrl} 
+            <img
+              src={article.imageUrl}
               alt={article.title}
               style={{
                 width: '100%',
                 height: '200px',
                 objectFit: 'cover',
-                display: 'block'
+                display: 'block',
               }}
             />
           </div>
         )}
 
-        {/* Article Title */}
-        <h1 style={{
-          fontSize: '1.5rem', // Reduced from 1.8rem
-          fontWeight: '700',
-          marginBottom: '1rem',
-          color: '#f5f5f5',
-          lineHeight: '1.2'
-        }}>
+        <h1
+          style={{
+            fontSize: '1.5rem',
+            fontWeight: '700',
+            marginBottom: '1rem',
+            color: '#f5f5f5',
+            lineHeight: '1.2',
+          }}
+        >
           {article.title}
         </h1>
 
-        {/* Article Meta */}
-        <div style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '1rem',
-          marginBottom: '2rem',
-          paddingBottom: '1rem',
-          borderBottom: '1px solid #333',
-          fontSize: '0.9rem',
-          color: '#888'
-        }}>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '1rem',
+            marginBottom: '2rem',
+            paddingBottom: '1rem',
+            borderBottom: '1px solid #333',
+            fontSize: '0.9rem',
+            color: '#888',
+          }}
+        >
           {article.author && <span>👤 By {article.author}</span>}
           {article.date && <span>📅 {article.date}</span>}
           {article.time && <span>🕐 {article.time}</span>}
         </div>
 
-        {/* Article Content */}
-        <div 
+        <div
           className="article-content"
           style={{
             fontSize: '1.1rem',
             lineHeight: '1.8',
-            color: '#e0e0e0'
+            color: '#e0e0e0',
           }}
         >
           {article.content}
