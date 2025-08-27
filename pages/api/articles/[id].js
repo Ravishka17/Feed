@@ -5,7 +5,7 @@ export default async function handler(req, res) {
 
   try {
     // Fetch all articles from your existing API
-    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/articles`);
+    const response = await fetch(`${req.headers.host.includes('localhost') ? 'http://' : 'https://'}${req.headers.host}/api/articles`);
     
     if (!response.ok) {
       throw new Error('Failed to fetch articles');
