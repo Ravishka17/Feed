@@ -109,7 +109,7 @@ export default function AdminLogin() {
               borderRadius: '20px',
               boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
               width: '100%',
-              maxWidth: '450px',
+              maxWidth: '350px', // Reduced for better balance with narrower input
               position: 'relative',
               overflow: 'hidden',
             }}
@@ -191,7 +191,7 @@ export default function AdminLogin() {
                     padding: '1rem',
                     borderRadius: '8px',
                     marginBottom: '1rem',
-                    maxWidth: '450px',
+                    maxWidth: '350px', // Reduced to match container
                     marginLeft: 'auto',
                     marginRight: 'auto',
                   }}
@@ -220,7 +220,7 @@ export default function AdminLogin() {
                     onChange={(e) => setPassword(e.target.value)}
                     className="login-input"
                     style={{
-                      width: '300px', // Fixed width to ensure reduction
+                      width: '250px', // Further reduced width
                       margin: '0 auto', // Center the input
                       display: 'block', // Ensure block-level for centering
                       padding: '0.75rem',
@@ -241,7 +241,7 @@ export default function AdminLogin() {
                   type="submit"
                   style={{
                     width: '100%',
-                    maxWidth: '450px', // Kept as is, matches message container
+                    maxWidth: '350px', // Reduced to match container
                     padding: '0.75rem',
                     background: 'linear-gradient(135deg, #00e5ff, #0099cc)',
                     border: 'none',
@@ -275,7 +275,7 @@ export default function AdminLogin() {
                   background: 'rgba(255, 193, 7, 0.1)',
                   border: '1px solid rgba(255, 193, 7, 0.3)',
                   borderRadius: '8px',
-                  maxWidth: '450px',
+                  maxWidth: '350px', // Reduced to match container
                   marginLeft: 'auto',
                   marginRight: 'auto',
                 }}
