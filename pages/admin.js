@@ -1,5 +1,3 @@
-Give this admin page a cool dark themed design and give it a cool too. Also align the textareas perfectly.
-
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 
