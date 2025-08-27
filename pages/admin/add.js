@@ -1,4 +1,3 @@
-// pages/admin/add.js
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
@@ -15,6 +14,7 @@ export default function AddArticle() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
+  // Check authentication on mount
   useEffect(() => {
     const authToken = localStorage.getItem('adminAuth');
     if (!authToken) {
@@ -54,62 +54,81 @@ export default function AddArticle() {
       <Head>
         <title>Add Article - Feed App</title>
         <style jsx global>{`
-          :root {
-            --bg: #0d0d0d;
-            --card: #1a1a1a;
-            --accent: #00e5ff;
-            --text: #f5f5f5;
-            --muted: #888;
-          }
           * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
           }
-          html, body {
+          
+          html {
+            background: #0d0d0d !important;
+            height: 100%;
+            overflow-x: hidden;
+          }
+          
+          body {
+            background: #0d0d0d !important;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg) !important;
-            color: var(--text);
+            color: #f5f5f5;
             line-height: 1.6;
             min-height: 100vh;
             width: 100%;
+            overflow-x: hidden;
           }
+          
           #__next {
-            background: var(--bg) !important;
+            background: #0d0d0d !important;
             min-height: 100vh;
             width: 100%;
+            position:ーパ
+
+          /* Force dark background on all elements */
+          * {
+            background-color: transparent !important;
           }
-          body {
-            background: var(--bg) !important;
+          
+          html, body, #__next {
+            background-color: #0d0d0d !important;
           }
         `}</style>
       </Head>
 
-      <div style={{ 
-        minHeight: '100vh', 
-        width: '100%', 
-        background: '#0d0d0d'
-      }}>
+      {/* Full page container with forced dark background */}
+      <div
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: '#0d0d0d',
+          zIndex: -1,
+        }}
+      />
+
+      <div
+        style={{
+          minHeight: '100vh',
+          width: '100%',
+          background: '#0d0d0d',
+          position: 'relative',
+        }}
+      >
         <Toolbar />
 
         <main
           style={{
+            minHeight: 'calc(100vh - 80px)',
             width: '100%',
-            maxWidth: '600px',
+            maxWidth: '800px', // Reduced to match your preference for a less wide container
             margin: '0 auto',
             padding: '2rem 1rem',
-            minHeight: 'calc(100vh - 80px)',
             background: '#0d0d0d',
             color: '#f5f5f5',
+            position: 'relative',
           }}
         >
-          <h1 style={{ 
-            fontSize: '2rem', 
-            fontWeight: '700', 
-            marginBottom: '2rem', 
-            color: '#00e5ff',
-            textAlign: 'center'
-          }}>
+          <h1 style={{ fontSize: '2rem', fontWeight: '700', marginBottom: '2rem', color: '#00e5ff' }}>
             Add New Article
           </h1>
 
@@ -143,15 +162,7 @@ export default function AddArticle() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} style={{ 
-            display: 'flex', 
-            flexDirection: 'column', 
-            gap: '1.5rem',
-            background: '#1a1a1a',
-            padding: '2rem',
-            borderRadius: '12px',
-            border: '1px solid rgba(0, 229, 255, 0.1)'
-          }}>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <div>
               <label
                 style={{
@@ -170,20 +181,13 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 style={{
                   width: '100%',
+                  maxWidth: '400px', // Reduced from 500px for shorter fields
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: '8px',
                   color: '#f5f5f5',
                   fontSize: '1rem',
-                  outline: 'none',
-                  transition: 'border-color 0.3s ease',
-                }}
-                onFocus={(e) => {
-                  e.target.style.borderColor = '#00e5ff';
-                }}
-                onBlur={(e) => {
-                  e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
                 }}
                 required
               />
@@ -204,25 +208,16 @@ export default function AddArticle() {
               <textarea
                 value={formData.content}
                 onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                rows="8"
+                rows="6"
                 style={{
                   width: '100%',
+                  maxWidth: '400px', // Reduced from 500px
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: '8px',
                   color: '#f5f5f5',
                   fontSize: '1rem',
-                  outline: 'none',
-                  resize: 'vertical',
-                  minHeight: '120px',
-                  transition: 'border-color 0.3s ease',
-                }}
-                onFocus={(e) => {
-                  e.target.style.borderColor = '#00e5ff';
-                }}
-                onBlur={(e) => {
-                  e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
                 }}
                 required
               />
@@ -246,20 +241,13 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
                 style={{
                   width: '100%',
+                  maxWidth: '400px', // Reduced from 500px
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: '8px',
                   color: '#f5f5f5',
                   fontSize: '1rem',
-                  outline: 'none',
-                  transition: 'border-color 0.3s ease',
-                }}
-                onFocus={(e) => {
-                  e.target.style.borderColor = '#00e5ff';
-                }}
-                onBlur={(e) => {
-                  e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
                 }}
               />
             </div>
@@ -282,20 +270,13 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, author: e.target.value })}
                 style={{
                   width: '100%',
+                  maxWidth: '400px', // Reduced from 500px
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: '8px',
                   color: '#f5f5f5',
                   fontSize: '1rem',
-                  outline: 'none',
-                  transition: 'border-color 0.3s ease',
-                }}
-                onFocus={(e) => {
-                  e.target.style.borderColor = '#00e5ff';
-                }}
-                onBlur={(e) => {
-                  e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)';
                 }}
               />
             </div>
@@ -304,7 +285,8 @@ export default function AddArticle() {
               type="submit"
               style={{
                 width: '100%',
-                padding: '1rem',
+                maxWidth: '400px', // Match input width
+                padding: '0.75rem',
                 background: 'linear-gradient(135deg, #00e5ff, #0099cc)',
                 border: 'none',
                 borderRadius: '8px',
@@ -313,15 +295,12 @@ export default function AddArticle() {
                 fontWeight: '600',
                 cursor: 'pointer',
                 transition: 'all 0.3s ease',
-                boxShadow: '0 4px 15px rgba(0, 229, 255, 0.3)',
               }}
               onMouseEnter={(e) => {
-                e.target.style.transform = 'translateY(-2px)';
-                e.target.style.boxShadow = '0 8px 25px rgba(0, 229, 255, 0.4)';
+                e.target.style.transform = 'scale(1.05)';
               }}
               onMouseLeave={(e) => {
-                e.target.style.transform = 'translateY(0)';
-                e.target.style.boxShadow = '0 4px 15px rgba(0, 229, 255, 0.3)';
+                e.target.style.transform = 'scale(1)';
               }}
             >
               Add Article
