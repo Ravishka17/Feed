@@ -45,75 +45,75 @@ const AppHead = () => (
     <meta name="description" content="Latest articles and updates" />
     <meta name="theme-color" content="#00e5ff" />
     <link rel="manifest" href="/manifest.json" />
-    <style jsx global>{`
-      :root {
-        --bg: #0d0d0d;
-        --card: #1a1a1a;
-        --accent: #00e5ff;
-        --text: #f5f5f5;
-        --muted: #888;
-        --error: #ff4444;
-        --success: #00ff88;
-      }
-      
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      
-      html, body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: #0d0d0d !important;
-        background-color: #0d0d0d !important;
-        color: #f5f5f5 !important;
-        line-height: 1.6;
-        min-height: 100vh;
-      }
-      
-      #__next {
-        background: #0d0d0d !important;
-        min-height: 100vh;
-      }
-      
-      @keyframes pulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.5; }
-      }
-      
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      
-      .fade-in {
-        animation: fadeIn 0.6s ease-out;
-      }
-      
-      /* Scrollbar styling */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      
-      ::-webkit-scrollbar-track {
-        background: var(--bg);
-      }
-      
-      ::-webkit-scrollbar-thumb {
-        background: var(--card);
-        border-radius: 4px;
-      }
-      
-      ::-webkit-scrollbar-thumb:hover {
-        background: var(--accent);
-      }
-      
-      /* Focus styles for accessibility */
-      *:focus {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-    `}</style>
+    <style dangerouslySetInnerHTML={{
+      __html: `
+        :root {
+          --bg: #0d0d0d;
+          --card: #1a1a1a;
+          --accent: #00e5ff;
+          --text: #f5f5f5;
+          --muted: #888;
+          --error: #ff4444;
+          --success: #00ff88;
+        }
+        
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+        
+        html, body {
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          background: #0d0d0d !important;
+          background-color: #0d0d0d !important;
+          color: #f5f5f5 !important;
+          line-height: 1.6;
+          min-height: 100vh;
+        }
+        
+        #__next {
+          background: #0d0d0d !important;
+          min-height: 100vh;
+        }
+        
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.5; }
+        }
+        
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+          animation: fadeIn 0.6s ease-out;
+        }
+        
+        ::-webkit-scrollbar {
+          width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+          background: #0d0d0d;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+          background: #1a1a1a;
+          border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+          background: #00e5ff;
+        }
+        
+        *:focus {
+          outline: 2px solid #00e5ff;
+          outline-offset: 2px;
+        }
+      `
+    }} />
   </Head>
 );
 
