@@ -214,7 +214,7 @@ export default function ArticleDetail() {
               alt={article.title}
               style={{
                 width: '100%',
-                maxHeight: '400px',
+                height: '200px',
                 objectFit: 'cover',
                 display: 'block'
               }}
