@@ -41,7 +41,7 @@ const SkeletonCard = () => (
 // Reusable Head component
 const AppHead = () => (
   <Head>
-    <title>Movie Feed</title>
+    <title>Feed App</title>
     <meta name="description" content="Latest articles and updates" />
     <meta name="theme-color" content="#00e5ff" />
     <link rel="manifest" href="/manifest.json" />
@@ -171,7 +171,7 @@ export default function Feed() {
           zIndex: 1000,
           boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
         }}>
-          <h1 style={{ color: 'var(--accent)', fontSize: '1.5rem' }}>Movie Feed</h1>
+          <h1 style={{ color: 'var(--accent)', fontSize: '1.5rem' }}>Feed App</h1>
         </header>
         
         <main style={{ paddingTop: '0.5rem' }}>
@@ -205,7 +205,7 @@ export default function Feed() {
           zIndex: 1000,
           boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
         }}>
-          <h1 style={{ color: 'var(--accent)', fontSize: '1.5rem' }}>Movie Feed</h1>
+          <h1 style={{ color: 'var(--accent)', fontSize: '1.5rem' }}>Feed App</h1>
         </header>
         
         <div style={{
@@ -274,7 +274,7 @@ export default function Feed() {
         zIndex: 1000,
         boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
       }}>
-        <h1 style={{ color: 'var(--accent)', fontSize: '1.5rem' }}>Movie Feed</h1>
+        <h1 style={{ color: 'var(--accent)', fontSize: '1.5rem' }}>Feed App</h1>
       </header>
 
       <main style={{ paddingTop: '0.5rem' }}>
@@ -398,18 +398,6 @@ export default function Feed() {
                       {article.views && <span>👁️ {article.views}</span>}
                       {article.comments && <span>💬 {article.comments}</span>}
                     </div>
-                    
-                    <span style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      color: 'var(--accent)',
-                      fontWeight: '600',
-                      textDecoration: 'none',
-                      fontSize: '0.9rem',
-                      transition: '0.3s all'
-                    }}>
-                      <span style={{ marginLeft: '0.5rem' }}>→</span>
-                    </span>
                   </div>
                 </article>
               ))}
