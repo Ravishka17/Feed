@@ -37,11 +37,18 @@ export default function AdminLogin() {
             padding: 0;
             box-sizing: border-box;
           }
-          body {
+          html, body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
             line-height: 1.6;
+            min-height: 100vh;
+            width: 100%;
+          }
+          #__next {
+            background: var(--bg);
+            min-height: 100vh;
+            width: 100%;
           }
         `}</style>
       </Head>
@@ -51,6 +58,7 @@ export default function AdminLogin() {
       <div
         style={{
           minHeight: '100vh',
+          width: '100%',
           background: 'linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 100%)',
           display: 'flex',
           alignItems: 'center',
@@ -63,11 +71,11 @@ export default function AdminLogin() {
             background: 'rgba(26, 26, 26, 0.95)',
             backdropFilter: 'blur(10px)',
             border: '1px solid rgba(0, 229, 255, 0.1)',
-            padding: '3rem',
+            padding: '2rem', // Reduced padding for a more compact look
             borderRadius: '20px',
             boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
             width: '100%',
-            maxWidth: '400px',
+            maxWidth: '600px', // Increased container width
             position: 'relative',
             overflow: 'hidden',
           }}
@@ -111,7 +119,7 @@ export default function AdminLogin() {
           `}</style>
 
           <div style={{ position: 'relative', zIndex: 1 }}>
-            <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
               <div
                 style={{
                   width: '60px',
@@ -129,7 +137,7 @@ export default function AdminLogin() {
               </div>
               <h1
                 style={{
-                  fontSize: '2rem',
+                  fontSize: '1.8rem', // Slightly reduced for better proportion
                   fontWeight: '700',
                   color: '#00e5ff',
                   marginBottom: '0.5rem',
@@ -177,12 +185,13 @@ export default function AdminLogin() {
                   className="login-input"
                   style={{
                     width: '100%',
-                    padding: '1rem',
+                    maxWidth: '300px', // Shortened input field
+                    padding: '0.75rem', // Reduced padding for compactness
                     background: 'rgba(255, 255, 255, 0.05)',
                     border: '1px solid rgba(255, 255, 255, 0.1)',
-                    borderRadius: '12px',
+                    borderRadius: '8px', // Slightly smaller radius
                     color: '#f5f5f5',
-                    fontSize: '1rem',
+                    fontSize: '0.9rem', // Slightly smaller font
                     transition: 'all 0.3s ease',
                     outline: 'none',
                   }}
@@ -195,12 +204,13 @@ export default function AdminLogin() {
                 type="submit"
                 style={{
                   width: '100%',
-                  padding: '1rem',
+                  maxWidth: '300px', // Match input width
+                  padding: '0.75rem',
                   background: 'linear-gradient(135deg, #00e5ff, #0099cc)',
                   border: 'none',
-                  borderRadius: '12px',
+                  borderRadius: '8px',
                   color: '#000',
-                  fontSize: '1rem',
+                  fontSize: '0.9rem',
                   fontWeight: '600',
                   cursor: 'pointer',
                   transition: 'all 0.3s ease',
@@ -224,7 +234,7 @@ export default function AdminLogin() {
               style={{
                 textAlign: 'center',
                 marginTop: '1.5rem',
-                padding: '1rem',
+                padding: '0.75rem',
                 background: 'rgba(255, 193, 7, 0.1)',
                 border: '1px solid rgba(255, 193, 7, 0.3)',
                 borderRadius: '8px',
