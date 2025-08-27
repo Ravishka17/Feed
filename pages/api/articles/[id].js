@@ -1,29 +1,4 @@
-import { S3Client, GetObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
-
-const s3Client = new S3Client({
-  endpoint: process.env.CLOUDFLARE_R2_ENDPOINT,
-  region: 'auto',
-  credentials: {
-    accessKeyId: process.env.CLOUDFLARE_R2_ACCESS_KEY_ID,
-    secretAccessKey: process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY,
-  },
-});
-
-async function getArticleFromR2(articleId) {
-  try {
-    const command = new GetObjectCommand({
-      Bucket: process.env.CLOUDFLARE_R2_BUCKET_NAME,
-      Key: `articles/${articleId}.json`,
-    });
-
-    const response = await s3Client.send(command);
-    const articleData = await response.Body.transformToString();
-    return JSON.parse(articleData);
-  } catch (error) {
-    console.error('Error fetching article from R2:', error);
-    return null;
-  }
-}
+import { getArticles } from '../../../lib/r2-client';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -37,7 +12,11 @@ export default async function handler(req, res) {
   }
 
   try {
-    const article = await getArticleFromR2(id);
+    // Get all articles from articles.json in R2
+    const articles = await getArticles();
+    
+    // Find the specific article by ID
+    const article = articles.find(article => article.id === id);
 
     if (!article) {
       return res.status(404).json({ error: 'Article not found' });
@@ -45,7 +24,7 @@ export default async function handler(req, res) {
 
     res.status(200).json(article);
   } catch (error) {
-    console.error('Error in article API:', error);
-    res.status(500).json({ error: 'Internal server error' });
+    console.error('Error fetching article:', error);
+    res.status(500).json({ error: 'Failed to fetch article' });
   }
 }
