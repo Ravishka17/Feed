@@ -31,6 +31,17 @@ export default function ArticleDetail() {
     }
   };
 
+  // Handle back navigation
+  const handleBack = () => {
+    // Check if there's a previous page in history
+    if (window.history.length > 1) {
+      router.back();
+    } else {
+      // Fallback to home page if no history
+      router.push('/');
+    }
+  };
+
   if (loading) {
     return (
       <>
@@ -100,7 +111,7 @@ export default function ArticleDetail() {
             The article you're looking for doesn't exist or has been removed.
           </p>
           <button
-            onClick={() => router.back()}
+            onClick={handleBack}
             style={{
               background: '#00e5ff',
               color: '#0d0d0d',
@@ -173,7 +184,7 @@ export default function ArticleDetail() {
         boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
       }}>
         <button
-          onClick={() => router.back()}
+          onClick={handleBack}
           style={{
             background: 'transparent',
             color: '#00e5ff',
@@ -223,7 +234,7 @@ export default function ArticleDetail() {
 
         {/* Article Title */}
         <h1 style={{
-          fontSize: '1.8rem', // Reduced from 2.5rem
+          fontSize: '1.5rem', // Reduced from 1.8rem
           fontWeight: '700',
           marginBottom: '1rem',
           color: '#f5f5f5',
