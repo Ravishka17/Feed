@@ -64,7 +64,6 @@ export default function AddArticle() {
             background: #0d0d0d !important;
             height: 100%;
             overflow-x: hidden;
-            width: 100% !important;
           }
           
           body {
@@ -73,38 +72,24 @@ export default function AddArticle() {
             color: #f5f5f5;
             line-height: 1.6;
             min-height: 100vh;
-            width: 100% !important;
+            width: 100%;
             overflow-x: hidden;
-            margin: 0 !important;
-            padding: 0 !important;
           }
           
           #__next {
             background: #0d0d0d !important;
             min-height: 100vh;
-            width: 100% !important;
+            width: 100%;
             position: relative;
-            margin: 0 !important;
-            padding: 0 !important;
           }
 
-          /* Force full width on all containers */
+          /* Force dark background on all elements */
           * {
             background-color: transparent !important;
           }
           
           html, body, #__next {
             background-color: #0d0d0d !important;
-            width: 100vw !important;
-            max-width: 100vw !important;
-          }
-          
-          /* Force header and toolbar to full width */
-          header {
-            width: 100vw !important;
-            max-width: 100vw !important;
-            left: 0 !important;
-            right: 0 !important;
           }
         `}</style>
       </Head>
@@ -125,24 +110,12 @@ export default function AddArticle() {
       <div
         style={{
           minHeight: '100vh',
-          width: '100vw',
-          maxWidth: '100vw',
+          width: '100%',
           background: '#0d0d0d',
           position: 'relative',
-          margin: 0,
-          padding: 0,
         }}
       >
-        <div style={{ 
-          width: '100vw', 
-          maxWidth: '100vw', 
-          background: '#0d0d0d',
-          position: 'relative',
-          margin: 0,
-          padding: 0,
-        }}>
-          <Toolbar />
-        </div>
+        <Toolbar />
 
         <main
           style={{
@@ -209,7 +182,7 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 style={{
                   width: '100%',
-                  maxWidth: '280px', // Reduced to 280px for narrower fields
+                  maxWidth: '320px', // Reduced from 400px to 320px
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -239,7 +212,7 @@ export default function AddArticle() {
                 rows="6"
                 style={{
                   width: '100%',
-                  maxWidth: '280px', // Reduced to 280px for narrower fields
+                  maxWidth: '320px', // Reduced from 400px to 320px
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -270,7 +243,7 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
                 style={{
                   width: '100%',
-                  maxWidth: '280px', // Reduced to 280px for narrower fields
+                  maxWidth: '320px', // Reduced from 400px to 320px
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -299,7 +272,7 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, author: e.target.value })}
                 style={{
                   width: '100%',
-                  maxWidth: '280px', // Reduced to 280px for narrower fields
+                  maxWidth: '320px', // Reduced from 400px to 320px
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -314,7 +287,7 @@ export default function AddArticle() {
               type="submit"
               style={{
                 width: '100%',
-                maxWidth: '280px', // Match input width
+                maxWidth: '320px', // Match input width
                 padding: '0.75rem',
                 background: 'linear-gradient(135deg, #00e5ff, #0099cc)',
                 border: 'none',
