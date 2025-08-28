@@ -64,6 +64,7 @@ export default function AddArticle() {
             background: #0d0d0d !important;
             height: 100%;
             overflow-x: hidden;
+            width: 100% !important;
           }
           
           body {
@@ -72,24 +73,38 @@ export default function AddArticle() {
             color: #f5f5f5;
             line-height: 1.6;
             min-height: 100vh;
-            width: 100%;
+            width: 100% !important;
             overflow-x: hidden;
+            margin: 0 !important;
+            padding: 0 !important;
           }
           
           #__next {
             background: #0d0d0d !important;
             min-height: 100vh;
-            width: 100%;
+            width: 100% !important;
             position: relative;
+            margin: 0 !important;
+            padding: 0 !important;
           }
 
-          /* Force dark background on all elements */
+          /* Force full width on all containers */
           * {
             background-color: transparent !important;
           }
           
           html, body, #__next {
             background-color: #0d0d0d !important;
+            width: 100vw !important;
+            max-width: 100vw !important;
+          }
+          
+          /* Force header and toolbar to full width */
+          header {
+            width: 100vw !important;
+            max-width: 100vw !important;
+            left: 0 !important;
+            right: 0 !important;
           }
         `}</style>
       </Head>
@@ -110,12 +125,22 @@ export default function AddArticle() {
       <div
         style={{
           minHeight: '100vh',
-          width: '100%',
+          width: '100vw',
+          maxWidth: '100vw',
           background: '#0d0d0d',
           position: 'relative',
+          margin: 0,
+          padding: 0,
         }}
       >
-        <div style={{ width: '100%', background: '#0d0d0d' }}>
+        <div style={{ 
+          width: '100vw', 
+          maxWidth: '100vw', 
+          background: '#0d0d0d',
+          position: 'relative',
+          margin: 0,
+          padding: 0,
+        }}>
           <Toolbar />
         </div>
 
