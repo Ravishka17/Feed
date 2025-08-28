@@ -182,7 +182,7 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 style={{
                   width: '100%',
-                  maxWidth: '320px', // Reduced from 400px to 320px
+                  maxWidth: '280px', // Reduced to 280px for narrower fields
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -212,7 +212,7 @@ export default function AddArticle() {
                 rows="6"
                 style={{
                   width: '100%',
-                  maxWidth: '320px', // Reduced from 400px to 320px
+                  maxWidth: '280px', // Reduced to 280px for narrower fields
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -243,7 +243,7 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
                 style={{
                   width: '100%',
-                  maxWidth: '320px', // Reduced from 400px to 320px
+                  maxWidth: '280px', // Reduced to 280px for narrower fields
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -287,7 +287,7 @@ export default function AddArticle() {
               type="submit"
               style={{
                 width: '100%',
-                maxWidth: '320px', // Match input width
+                maxWidth: '280px', // Match input width
                 padding: '0.75rem',
                 background: 'linear-gradient(135deg, #00e5ff, #0099cc)',
                 border: 'none',
