@@ -13,6 +13,7 @@ export default function Toolbar() {
     <>
       <header
         style={{
+          width: '100%', // Added explicit width
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -22,9 +23,10 @@ export default function Toolbar() {
           top: 0,
           zIndex: 1000,
           boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
+          boxSizing: 'border-box', // Ensure padding doesn't affect width calculation
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: '0 0 auto' }}>
           <button
             onClick={toggleMenu}
             style={{
@@ -52,8 +54,25 @@ export default function Toolbar() {
             ☰ Menu
           </button>
         </div>
-        <h1 style={{ color: '#00e5ff', fontSize: '1.5rem' }}>Feed App</h1>
-        <div style={{ width: '70px' }}></div>
+        
+        <h1 style={{ 
+          color: '#00e5ff', 
+          fontSize: '1.5rem', 
+          flex: '1', 
+          textAlign: 'center',
+          margin: 0 
+        }}>
+          Feed App
+        </h1>
+        
+        {/* Invisible spacer to balance the layout - matches the menu button width */}
+        <div style={{ 
+          flex: '0 0 auto',
+          width: '70px', // Keep this for visual balance but make it responsive
+          '@media (max-width: 480px)': {
+            width: '50px'
+          }
+        }}></div>
       </header>
 
       {/* Overlay */}
