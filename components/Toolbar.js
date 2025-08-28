@@ -13,17 +13,22 @@ export default function Toolbar() {
     <>
       <header
         style={{
-          width: '100%', // Added explicit width
+          width: '100vw',
+          maxWidth: '100vw',
+          position: 'fixed', // Changed from sticky to fixed
+          top: 0,
+          left: 0,
+          right: 0,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '1rem 1.2rem',
           background: '#0d0d0d',
-          position: 'sticky',
-          top: 0,
           zIndex: 1000,
           boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
-          boxSizing: 'border-box', // Ensure padding doesn't affect width calculation
+          boxSizing: 'border-box',
+          margin: 0,
+          transform: 'translateX(0)', // Force positioning
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: '0 0 auto' }}>
