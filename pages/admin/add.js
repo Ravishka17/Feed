@@ -80,7 +80,8 @@ export default function AddArticle() {
             background: #0d0d0d !important;
             min-height: 100vh;
             width: 100%;
-            position:ーパ
+            position: relative;
+          }
 
           /* Force dark background on all elements */
           * {
@@ -120,7 +121,7 @@ export default function AddArticle() {
           style={{
             minHeight: 'calc(100vh - 80px)',
             width: '100%',
-            maxWidth: '800px', // Reduced to match your preference for a less wide container
+            maxWidth: '600px',
             margin: '0 auto',
             padding: '2rem 1rem',
             background: '#0d0d0d',
@@ -181,7 +182,7 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 style={{
                   width: '100%',
-                  maxWidth: '400px', // Reduced from 500px for shorter fields
+                  maxWidth: '320px', // Reduced from 400px to 320px
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -211,13 +212,14 @@ export default function AddArticle() {
                 rows="6"
                 style={{
                   width: '100%',
-                  maxWidth: '400px', // Reduced from 500px
+                  maxWidth: '320px', // Reduced from 400px to 320px
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: '8px',
                   color: '#f5f5f5',
                   fontSize: '1rem',
+                  resize: 'vertical',
                 }}
                 required
               />
@@ -241,7 +243,7 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
                 style={{
                   width: '100%',
-                  maxWidth: '400px', // Reduced from 500px
+                  maxWidth: '320px', // Reduced from 400px to 320px
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -270,7 +272,7 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, author: e.target.value })}
                 style={{
                   width: '100%',
-                  maxWidth: '400px', // Reduced from 500px
+                  maxWidth: '320px', // Reduced from 400px to 320px
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -285,7 +287,7 @@ export default function AddArticle() {
               type="submit"
               style={{
                 width: '100%',
-                maxWidth: '400px', // Match input width
+                maxWidth: '320px', // Match input width
                 padding: '0.75rem',
                 background: 'linear-gradient(135deg, #00e5ff, #0099cc)',
                 border: 'none',
