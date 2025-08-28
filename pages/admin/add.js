@@ -115,7 +115,9 @@ export default function AddArticle() {
           position: 'relative',
         }}
       >
-        <Toolbar />
+        <div style={{ width: '100%', background: '#0d0d0d' }}>
+          <Toolbar />
+        </div>
 
         <main
           style={{
