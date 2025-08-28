@@ -272,7 +272,7 @@ export default function AddArticle() {
                 onChange={(e) => setFormData({ ...formData, author: e.target.value })}
                 style={{
                   width: '100%',
-                  maxWidth: '320px', // Reduced from 400px to 320px
+                  maxWidth: '280px', // Reduced to 280px for narrower fields
                   padding: '0.75rem',
                   background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
